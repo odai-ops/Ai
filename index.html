@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice LLM Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app">
+        <section class="hero">
+            <div class="badge">SMARTMETHODS • AI VOICE ASSISTANT</div>
+            <h1>Talk to an <span>AI Assistant</span></h1>
+            <p>Speak → Convert to text → Ask the LLM → Convert the answer to speech.</p>
+        </section>
+
+        <section class="card">
+            <div class="toolbar">
+                <label>
+                    Language
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </label>
+
+                <span id="status" class="status">Ready</span>
+            </div>
+
+            <div class="conversation">
+                <div class="message user">
+                    <div class="label">YOU</div>
+                    <div id="userText">Your spoken text will appear here.</div>
+                </div>
+
+                <div class="message assistant">
+                    <div class="label">AI</div>
+                    <div id="assistantText">The AI response will appear here.</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="micButton" class="mic-button" type="button">
+                    <span class="mic-icon">🎙️</span>
+                    <span id="micLabel">Start Speaking</span>
+                </button>
+
+                <button id="speakButton" class="secondary" type="button">
+                    🔊 Speak AI Response
+                </button>
+
+                <button id="stopButton" class="secondary" type="button">
+                    ⏹ Stop Voice
+                </button>
+            </div>
+
+            <div class="manual">
+                <input id="textInput" type="text"
+                       placeholder="Or type your message here...">
+                <button id="sendButton" type="button">Send</button>
+            </div>
+
+            <p class="hint">
+                Microphone access is required. Chrome and Edge generally provide the best
+                support for browser speech recognition.
+            </p>
+        </section>
+
+        <footer>
+            <span>Speech Recognition</span>
+            <span>•</span>
+            <span>Cohere LLM</span>
+            <span>•</span>
+            <span>Speech Synthesis</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
